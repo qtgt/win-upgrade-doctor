@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "updated": "2024-12-15",
+  "target": "Windows 11 24H2 (build 26100)",
+  "issues": [
+    {
+      "id": "intel-sst-audio",
+      "title": "Intel Smart Sound Technology audio driver",
+      "severity": "high",
+      "device_match": ["Smart Sound Technology"],
+      "min_safe_version": "10.29.00.5714",
+      "summary": "Intel SST audio drivers older than 10.29.00.5714 can cause a blue screen after upgrading to Windows 11 24H2. Microsoft and Intel published fixed drivers through Windows Update.",
+      "action": "Update the Intel SST audio driver through Windows Update or your PC vendor before upgrading."
+    },
+    {
+      "id": "wd-hmb-ssd",
+      "title": "WD / SanDisk NVMe SSD Host Memory Buffer firmware",
+      "severity": "high",
+      "model_tokens": ["SN770", "SN770M", "SN580", "SN5000", "SanDisk Extreme"],
+      "min_capacity_gb": 1800,
+      "fixed_firmware": ["731130WD", "281050WD", "291020WD"],
+      "summary": "Certain 2 TB WD and SanDisk NVMe drives could blue-screen on Windows 11 24H2 because of a Host Memory Buffer handling issue. Corrected firmware has been published, and Microsoft placed a safeguard hold on devices that still run the affected firmware.",
+      "action": "Back up the drive, then update the SSD firmware with SanDisk Dashboard. The update requires a full shutdown and power-on."
+    },
+    {
+      "id": "easy-anti-cheat",
+      "title": "Easy Anti-Cheat games",
+      "severity": "medium",
+      "service_names": ["EasyAntiCheat", "EasyAntiCheat_EOS"],
+      "game_tokens": ["Fortnite"],
+      "summary": "Games protected by older Easy Anti-Cheat builds crashed with a blue screen on Windows 11 24H2 until the anti-cheat component was updated.",
+      "action": "Update the game and its Easy Anti-Cheat component, or wait for the vendor fix, before upgrading."
+    }
+  ]
+}

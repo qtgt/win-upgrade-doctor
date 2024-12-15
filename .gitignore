@@ -1,0 +1,7 @@
+report.md
+*.evtx
+*.log
+*.tmp
+.vs/
+.vscode/
+.idea/
